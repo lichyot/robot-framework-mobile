@@ -1,145 +1,196 @@
-![Logo do projeto](resource/images/roboImg.png)
+<div align="center">
 
-# Automação Mobile com Robot Framework - TED App
+<img src="resource/images/roboImg.png" width="240" alt="Robô do Robot Framework enfrentando um bug" />
 
-Este projeto é uma base para automação de testes do aplicativo móvel **TED** (aplicativo fictício), utilizando o **Robot Framework** com **Appium**. Ele segue boas práticas como o padrão Page Object, separação de locators em arquivos YAML e uso de keywords customizadas para criar testes robustos e reutilizáveis.
+# Robot Framework Mobile
+
+**Automação de testes mobile do app TED com Robot Framework + Appium**
+
+<br/>
+
+<img src="https://img.shields.io/badge/Robot_Framework-7.3-0b2a3a?style=for-the-badge&logo=robotframework&logoColor=white" />
+<img src="https://img.shields.io/badge/Appium-0b2a3a?style=for-the-badge&logo=appium&logoColor=EE376D" />
+<img src="https://img.shields.io/badge/Python-3.13+-0b2a3a?style=for-the-badge&logo=python&logoColor=3776AB" />
+<img src="https://img.shields.io/badge/Android-0b2a3a?style=for-the-badge&logo=android&logoColor=3DDC84" />
+<img src="https://img.shields.io/badge/BrowserStack-0b2a3a?style=for-the-badge&logo=browserstack&logoColor=F26F21" />
+<img src="https://img.shields.io/badge/GitHub_Actions-0b2a3a?style=for-the-badge&logo=githubactions&logoColor=2088FF" />
+
+</div>
 
 ---
-## 📁 Estrutura do Projeto
+
+## 📖 Sobre
+
+Projeto base de **automação de testes mobile** para o aplicativo **TED**, escrito com **Robot Framework** e **AppiumLibrary**.
+
+Os testes rodam de duas formas: num **emulador ou celular local** ou na nuvem, em dispositivos reais da **BrowserStack**. A execução na nuvem também roda automaticamente pelo **GitHub Actions**.
+
+### ✨ Destaques
+
+- 🧩 **Page Objects**: cada tela do app tem seu próprio `.resource`
+- 📄 **Locators em YAML**: separados por tela e por plataforma (`android` / `ios`)
+- 🔁 **Keywords customizadas** e reutilizáveis
+- ☁️ **Upload automático do APK** para a BrowserStack antes da suíte
+- 🔄 **Reexecução de testes instáveis** e relatório no commit via CI
+
+---
+
+## 🧪 Cenários
+
+| Suíte | Cenário | Tag | Status |
+|---|---|:-:|:-:|
+| `acessar-app.robot` | Acessar o aplicativo sem login | `acessar-1` | ✅ Ativo |
+| `acessar-surpreenda-me.robot` | Acessar o "Surprise me!" | `surpreenda-1` | ⏸️ Desativado |
+| `acessar-surpreenda-me.robot` | Surprise me, voltar à Home e abrir o perfil | `surpreenda-2` | ⏸️ Desativado |
+| `pesquisar-video.robot` | Pesquisar um vídeo | `search-1` | ⏸️ Desativado |
+| `pesquisar-video.robot` | Swipe da direita para a esquerda | `search-2` | ⏸️ Desativado |
+| `pesquisar-video.robot` | Swipe da esquerda para a direita | `search-3` | ⏸️ Desativado |
+
+> [!NOTE]
+> As suítes desativadas usam a tag `robot:exclude`. Para rodá-las, remova `Test Tags    robot:exclude` do arquivo.
+
+---
+
+## 📁 Estrutura
 
 ```
-base_rf/
+robot-framework-mobile/
+├── .github/workflows/
+│   └── browserstack_test.yml   # pipeline de testes na BrowserStack
 ├── resource/
-│   ├── app/
-|   |── images/
-|   |── lib/
-│   ├── locators/
-│   ├── pages/
-│   └── utils/
-|── results/
-├──   └── log.html
-├──   └── output.html
-├──   └── report.html
+│   ├── app/                    # APK do TED
+│   ├── images/                 # imagens do README
+│   ├── lib/                    # DotEnv.py (carrega o .env)
+│   ├── locators/               # locators em YAML, por tela
+│   ├── pages/                  # page objects (.resource)
+│   └── utils/                  # abertura do app e keywords customizadas
 ├── test/
-│   └── __init__.robot
-│   └── acessar-appp.robot
-│   └── acessar-surpreenda-me.robot
-│   └── pesquisar.robot
-│   └── acessar-appp.robot
+│   ├── __init__.robot          # setup e teardown da suíte
+│   ├── acessar-app.robot
+│   ├── acessar-surpreenda-me.robot
+│   └── pesquisar-video.robot
+├── base.resource               # bibliotecas, locators, pages e variáveis
 ├── .env.example
-├── .gitignore
-├── base.resource
-├── poetry.lock
-├── pyproject.toml
-|── README.md
+└── pyproject.toml
 ```
----
-
-## 🛠 Tecnologias Utilizadas
-
-- **Robot Framework**: Framework de automação de testes.
-- **AppiumLibrary**: Biblioteca para automação de apps móveis (Android/iOS).
-- **Python**: Linguagem base para o projeto.
-- **Poetry**: Gerenciador de pacotes Python.
-- **PyYAML**: Manipulação de arquivos YAML (locators).
 
 ---
 
 ## ✅ Pré-requisitos
 
-Antes de começar, instale os seguintes softwares:
-
-- **Python 3.13+**: [Download](https://www.python.org/downloads/)
-- **JDK (Java Development Kit)**: [Download](https://www.oracle.com/java/technologies/downloads/)
-- **Node.js e npm**: [Download](https://nodejs.org/en/download/)
-- **Android SDK (com ADB configurado)** – geralmente via Android Studio.
-- **Appium Server**:
-  ```bash
-  npm install -g appium
-  ```
-- **Appium Doctor** *(opcional, recomendado)*:
-  ```bash
-  npm install -g appium-doctor
-  appium-doctor
-  ```
+| Para rodar… | Você precisa de |
+|---|---|
+| **Em qualquer ambiente** | [Python 3.13+](https://www.python.org/downloads/) e [Poetry](https://python-poetry.org/docs/#installation) |
+| **Localmente** | [Node.js](https://nodejs.org/), [JDK](https://www.oracle.com/java/technologies/downloads/), Android SDK com ADB (via Android Studio) e [Appium](https://appium.io/) com o driver UiAutomator2 |
+| **Na BrowserStack** | Uma conta na [BrowserStack](https://www.browserstack.com/) (usuário e access key) |
 
 ---
 
-## ⚙️ Configuração do Projeto
+## ⚙️ Configuração
 
-1. **Clone o repositório**:
-    ```bash
-    git clone <URL_DO_SEU_REPOSITORIO>
-    cd base_rf
-    ```
+```bash
+# 1. Clone o repositório
+git clone https://github.com/lichyot/robot-framework-mobile.git
+cd robot-framework-mobile
 
-2. **Instale o Poetry** (caso não tenha):
-    ```bash
-    pip install poetry
-    ```
+# 2. Instale as dependências
+poetry install
 
-3. **Instale as dependências**:
-    ```bash
-    poetry install
-    ```
+# 3. Crie o .env a partir do exemplo e preencha suas credenciais
+cp .env.example .env
+```
 
-4. **Inicie o Appium Server**:
-    ```bash
-    appium -pa wd/hub
-    ```
+```dotenv
+BS_USERNAME=seu-usuario-browserstack
+BS_ACCESS_KEY=sua-access-key-browserstack
+```
 
-5. **Configure um emulador Android ou conecte um dispositivo físico**:
-    ```bash
-    adb devices
-    ```
+<details>
+<summary><b>📱 Preparando o ambiente local (Appium)</b></summary>
+
+<br/>
+
+```bash
+# Instale o Appium e o driver Android
+npm install -g appium
+appium driver install uiautomator2
+
+# (Opcional) confira se o ambiente está correto
+npm install -g appium-doctor
+appium-doctor --android
+
+# Suba o servidor no caminho que o projeto espera
+appium --base-path /wd/hub
+
+# Em outro terminal, confirme o emulador ou o celular conectado
+adb devices
+```
+
+</details>
 
 ---
 
-## 🚀 Como Rodar os Testes
+## 🚀 Como executar
 
-### ▶️ Executar Todos os testes
-
-```bash
-poetry run robot -d results/ -v EMULATOR:local test/TED.robot
-```
-
-### 🔖 Executar testes com tags
+O ambiente padrão é a **BrowserStack** (`EMULATOR=browserstack`), num **Google Pixel 7 com Android 13**.
 
 ```bash
-poetry run robot -d results/ -v EMULATOR:local -i c2 test/TED.robot
+# ☁️ Todos os testes na BrowserStack
+poetry run robot -d results test/
+
+# 📱 Todos os testes no emulador ou celular local
+poetry run robot -d results -v EMULATOR:local test/
+
+# 🔖 Apenas um cenário, pela tag
+poetry run robot -d results -v EMULATOR:local -i acessar-1 test/
 ```
 
-### 🍏 Rodar testes no iOS
+Variáveis que podem ser trocadas com `-v`:
 
-*(Apenas referência. Nenhum `.ipa` incluso)*
-
-```bash
-poetry run robot -v PLATFORM_NAME:ios -d results/ -i c6 test/TED.robot
-```
-
-### ⚠️ Executar Todos os testes na Browserstack
-
-```bash
-poetry run robot -d results/ -v EMULATOR:local .
-```
+| Variável | Padrão | Descrição |
+|---|---|---|
+| `EMULATOR` | `browserstack` | `browserstack` ou `local` |
+| `PLATFORM_NAME` | `android` | Plataforma dos locators |
+| `DEVICE_NAME` | `Google Pixel 7` | Dispositivo na BrowserStack |
+| `OS_VERSION` | `13.0` | Versão do sistema |
 
 ---
 
-## 📊 Relatórios de Teste
+## 🔄 Integração contínua
 
-Após a execução, os seguintes relatórios estarão disponíveis na pasta `results/`:
+O workflow **`BS APP TED`** roda a cada `push` ou `pull request` na `main`, e também manualmente:
 
-- `report.html`: Resumo geral dos testes.
-- `log.html`: Detalhamento passo a passo.
+1. Executa os testes na BrowserStack.
+2. Se algo falhar, **reexecuta só os testes que falharam** e junta os relatórios.
+3. Publica os relatórios como artefato e **comenta o resultado no commit ou no PR**.
+
+Configure os *secrets* `BS_USERNAME` e `BS_ACCESS_KEY` em **Settings → Secrets and variables → Actions**.
+
+---
+
+## 📊 Relatórios
+
+Depois de cada execução, a pasta `results/` traz:
+
+| Arquivo | Conteúdo |
+|---|---|
+| `report.html` | Resumo geral dos testes |
+| `log.html` | Detalhamento passo a passo |
+| `output.xml` | Resultado bruto (usado pelo `rebot`) |
 
 ---
 
 ## 🤝 Contribuição
 
-Contribuições são bem-vindas!
-
-- Sugira melhorias via *issues*.
-- Faça um *fork*, crie uma *branch* e envie um *pull request*.
-- Lembre-se de seguir o padrão do projeto e documentar suas mudanças.
+Contribuições são bem-vindas! Abra uma *issue* com sugestões, ou faça um *fork*, crie uma *branch* e envie um *pull request* seguindo o padrão do projeto.
 
 ---
+
+<div align="center">
+
+Feito por **[Douglas](https://github.com/lichyot)** 🤖📱
+
+<a href="https://www.linkedin.com/in/douglas-ferreira-ti/"><img src="https://img.shields.io/badge/LinkedIn-0b2a3a?style=flat-square&logo=linkedin&logoColor=7aa2f7" /></a>
+<a href="https://github.com/lichyot"><img src="https://img.shields.io/badge/GitHub-0b2a3a?style=flat-square&logo=github&logoColor=white" /></a>
+
+</div>
