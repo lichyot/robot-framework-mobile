@@ -69,6 +69,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: reports
+          path: reports
 
       - name: Send report to commit
         uses: joonvena/robotframework-reporter-action@v2.4
