@@ -1,10 +1,6 @@
 <div align="center">
 
-<img src="resource/images/roboImg.png" width="240" alt="Robô do Robot Framework enfrentando um bug" />
-
-# Robot Framework Mobile
-
-**Automação de testes mobile do app TED com Robot Framework + Appium**
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0d1117,100:0b3a4a&height=140&section=header&text=Robot%20Framework%20Mobile&fontSize=42&fontColor=e6edf3&fontAlignY=45&desc=Automa%C3%A7%C3%A3o%20mobile%20do%20app%20TED%20com%20Robot%20Framework%20%2B%20Appium&descSize=16&descAlignY=72&descColor=4fd1c5" alt="Robot Framework Mobile" />
 
 <br/>
 
@@ -59,7 +55,6 @@ robot-framework-mobile/
 │   └── browserstack_test.yml   # pipeline de testes na BrowserStack
 ├── resource/
 │   ├── app/                    # APK do TED
-│   ├── images/                 # imagens do README
 │   ├── lib/                    # DotEnv.py (carrega o .env)
 │   ├── locators/               # locators em YAML, por tela
 │   ├── pages/                  # page objects (.resource)
