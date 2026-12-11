@@ -17,17 +17,17 @@ jobs:
 
       - name: Create .env file
         run: |
-          echo "BROWSERSTACK_USERNAME=${{ secrets.BS_USERNAME }}" >> .env
-          echo "BROWSERSTACK_ACCESS_KEY=${{ secrets.BS_ACCESS_KEY }}" >> .env
+          echo "BS_USERNAME=${{ secrets.BS_USERNAME }}" >> .env
+          echo "BS_ACCESS_KEY=${{ secrets.BS_ACCESS_KEY }}" >> .env
           echo "GH_ACTIONS_RUNNER=${{ github.run_number }}" >> .env
 
-      - uses: actions/setup-python@v3
+      - uses: actions/setup-python@v5
         with:
-          python-version: 3.8
+          python-version: "3.13"
 
       - uses: snok/install-poetry@v1
         with:
-          version: 1.8.3
+          version: 2.1.3
           virtualenvs-create: true
           virtualenvs-in-project: true
 
